@@ -190,7 +190,7 @@ Applying Mathlib's \texttt{squeeze\_zero'} with $T_{\min}/X \to 0$ immediately d
 \end{figure}
 
 % ============================================================================
-\section{Bidirectional Specification Equivalence (\texttt{VolkanBridge.lean})}
+\section{Bidirectional Specification Equivalence}
 \label{sec:bridge}
 
 A central lesson in mechanized mathematics is that two reasonable formalizations of the same informal theorem can adopt structurally different representations:
@@ -223,11 +223,11 @@ Dan Hawkley maintains an independent Lean~4 repository~\cite{hawkley2026repo} im
 \midrule
 Lean 4 Toolchain & \texttt{v4.34.0-rc2} & \texttt{v4.21.0} (Mathlib4 \texttt{v4.21.0}) \\
 Structure & 7-theorem \texttt{Challenge}/\texttt{Solution} (1{,}038 LOC) & 7 modular libraries + \texttt{Audit.lean} (2{,}311 LOC, 60 thms) \\
-Per-Period \& Dichotomy & Machine-checked (0 \texttt{sorry}) & Machine-checked (0 \texttt{sorry}, unified \texttt{GDTMain}) \\
-Arbitrary-Bound Counting & Period-window \texttt{Finset} counting & Explicit $C(q T_{\min} + s) = q\varphi(R) + C(s)$ (\texttt{DensityCount}) \\
-Finite-Sample Rate & Not exposed as standalone theorem & \texttt{density\_error\_bound} ($\le T_{\min}^2$) \& \texttt{density\_rate\_error\_bound} ($\le T_{\min}/X$) \\
-Asymptotic Limit & Density ratio & Real \texttt{Filter.Tendsto} squeeze limit (\texttt{DensityLimit}) \\
-Cross-Spec Bridge & Single representation & Bidirectional bridge (\texttt{VolkanBridge.lean}, 10 thms) \\
+Dichotomy \& Periodicity & \texttt{gdt\_empty}, \texttt{gdt\_periodic}, \texttt{gdt\_minimal\_period} & Unified \texttt{GDTMain}, \texttt{T\_min\_is\_period}, \texttt{T\_min\_eq\_lcm} \\
+Block Counting & \texttt{gdt\_density} on 1-based \texttt{Ico} ($q T_{\min}+s$) & \texttt{countBelow\_mul\_T\_min\_add} \& \texttt{countBelow\_div\_mod} \\
+Finite-Sample Rate Bound & Not formalized & \texttt{density\_error\_bound} ($\le T_{\min}^2$) \& \texttt{density\_rate\_error\_bound} ($\le T_{\min}/X$) \\
+Asymptotic Real Limit & Not formalized ($\mathbb{N}$-valued block identity) & Real \texttt{Filter.Tendsto} squeeze limit (\texttt{density\_limit}) \\
+Cross-Spec Bridge & Single representation & Bidirectional bridge (\texttt{VolkanBridge.lean}, 10 thms + benchmarks) \\
 CI Axiom Gate & \texttt{verify.sh} + GitHub Actions & Automated 18-theorem \texttt{\#print axioms} gate in CI \\
 \bottomrule
 \end{tabular}%
@@ -242,11 +242,7 @@ To ensure that no proof relies on hidden axioms, unverified reflection (\texttt{
 \begin{center}
 \texttt{[propext, Classical.choice, Quot.sound]}
 \end{center}
-(with purely constructive arithmetic theorems such as \texttt{coprime\_m\_R}, \texttt{d\_param\_agrees}, and \texttt{R\_param\_agrees} depending only on \texttt{[propext, Quot.sound]} or zero axioms). Running
-\begin{center}
-\texttt{lake build \&\& lake env lean Audit.lean}
-\end{center}
-reproduces the entire build and 18-theorem axiom audit on any machine, and executes automatically on every commit via \texttt{.github/workflows/ci.yml}.
+Specifically, 17 of the 18 audited theorems report exactly \texttt{[propext, Classical.choice, Quot.sound]}, while \nolinkurl{S_indicator_agrees} depends exclusively on \texttt{[propext]}. Running \texttt{lake build \&\& lake env lean Audit.lean} reproduces the full build and 18-theorem axiom audit on any machine, and runs automatically in \nolinkurl{.github/workflows/ci.yml}.
 
 % ============================================================================
 \section{Conclusion}

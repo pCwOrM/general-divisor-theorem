@@ -8,8 +8,7 @@ Tom~M. Apostol.
 \bibitem{boldo2015coquelicot}
 Sylvie Boldo, Catherine Lelay, and Guillaume Melquiond.
 \newblock Coquelicot: A user-friendly library of real analysis for {Coq}.
-\newblock In {\em Mathematics in Computer Science}, volume~9, pages 41--62,
-  2015.
+\newblock {\em Mathematics in Computer Science}, 9:41--62, 2015.
 
 \bibitem{moura2021lean4}
 Leonardo de~Moura and Sebastian Ullrich.
