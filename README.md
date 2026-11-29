@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.21.0-blue.svg)](https://github.com/leanprover/lean4)
 [![Concept DOI](https://img.shields.io/badge/Concept_DOI_(Always_Latest)-10.5281%2Fzenodo.23316068-0284c7.svg)](https://doi.org/10.5281/zenodo.23316068)
-[![Latest v2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23425590.svg)](https://doi.org/10.5281/zenodo.23425590)
+[![Latest v3.1.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24663045.svg)](https://doi.org/10.5281/zenodo.24663045)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Kernel Audit](https://img.shields.io/badge/Kernel_Audit-no_project_axioms-brightgreen.svg)](#kernel-dependency-audit)
 [![Academic: werr.io](https://img.shields.io/badge/Academic%20Portal-werr.io-0284c7.svg?logo=cloudflare&logoColor=white)](https://werr.io/)
@@ -23,7 +23,7 @@ The mathematical specification originates with **Dan Hawkley / thinkthoughts**
 > Local mirror: [`docs/gdt.pdf`](docs/gdt.pdf)  
 > Original challenge repository: [thinkthoughts/general-divisor-theorem](https://github.com/thinkthoughts/general-divisor-theorem)
 
-Zenodo archive: [10.5281/zenodo.23425590](https://doi.org/10.5281/zenodo.23425590) (Release v3.0 — Concept DOI: [10.5281/zenodo.23316068](https://doi.org/10.5281/zenodo.23316068))
+Zenodo archive: [10.5281/zenodo.24663045](https://doi.org/10.5281/zenodo.24663045) (Release v3.1.0 — Concept DOI: [10.5281/zenodo.23316068](https://doi.org/10.5281/zenodo.23316068)) · Preprint PDF: [`paper/GDT_Lean4_Specification_Equivalence_v3.1.0.pdf`](paper/GDT_Lean4_Specification_Equivalence_v3.1.0.pdf)
 
 <p align="center">
   <img src="assets/demo.gif" alt="General Divisor Theorem Lean 4 Build Demo" width="820" />

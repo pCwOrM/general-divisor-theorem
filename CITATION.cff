@@ -27,8 +27,11 @@ identifiers:
     value: "10.5281/zenodo.23316068"
     description: "CERN Zenodo Concept DOI (Always resolves to the latest version)"
   - type: doi
+    value: "10.5281/zenodo.24663045"
+    description: "CERN Zenodo v3.1.0 Version-Pinned DOI"
+  - type: doi
     value: "10.5281/zenodo.23425590"
-    description: "CERN Zenodo v3.0.0 Version-Pinned DOI"
+    description: "CERN Zenodo v3.0.0 Archived Version DOI"
 keywords:
   - "Lean 4"
   - "Mathlib4"
