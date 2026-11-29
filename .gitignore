@@ -3,3 +3,6 @@
 *.ilean
 *.trace
 *.hash
+paper/_preview/
+release_bundles/
+audit_output.txt

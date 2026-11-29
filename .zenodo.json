@@ -1,32 +1,36 @@
 {
-  "title": "Machine-Certified Lean 4 Formalization of the General Divisor Theorem: Unified Density, Arbitrary-Bound Counting, and Finite Error Bounds",
-  "description": "Exhaustive machine-checked Lean 4 formalization of the General Divisor Theorem (GDT) across 7 production modules (81 kernel-checked theorems and lemmas, 0 custom axioms, 0 sorry, 0 native_decide). Proves the exact arithmetic dichotomy (inadmissible empty branch for gcd(|a|, d) > 1 vs admissible periodic branch for gcd(|a|, d) = 1), minimal period T_min = lcm(m, rad(N)), exact single-period count #{0 <= n < T_min : n === a (mod m), gcd(n, N) = 1} = phi(R) via affine units over ZMod R, closed-form arbitrary-bound counting C(q*T_min + s) = q*phi(R) + C(s) in O(1) arithmetic steps, finite error bound |T_min C(X) - phi(R)X| <= T_min^2, and natural density convergence delta(S) = phi(R)/(mR) via real squeeze theorem. Includes two-way cross-validation bridges and 2,287 automated Python verification sweeps with a 100% pass rate. Formulated originally as an analytic framework by Dan Hawkley (thinkthoughts), who authored milestone Pull Requests #1 and #2 in this repository.",
+  "title": "Machine-Checked Formalization and Bidirectional Specification Equivalence of Residue-Conditioned Natural Density in Lean 4",
+  "description": "Zero-sorry, zero-custom-axiom Lean 4 (v4.21.0 / Mathlib4) formalization of the General Divisor Theorem (residue-conditioned coprimality natural density) across 7 production modules (60 top-level kernel-checked theorems, 18 headline theorems audited via #print axioms using only [propext, Classical.choice, Quot.sound]). Proves the exact admissible/inadmissible dichotomy, minimal period T_min = lcm(m, rad(N)) = m*R, exact per-period count phi(R) via affine units over ZMod R, closed-form arbitrary-bound counting C(q*T_min + s) = q*phi(R) + C(s), explicit finite-sample convergence rate |C(X)/X - phi(R)/T_min| <= T_min/X, natural density convergence via real squeeze theorem, and a machine-checked bidirectional equivalence bridge between the functional arithmetic specification and the prime-support Finset specification. The mathematical problem specification originates from the unreviewed technical draft and independent Lean 4 challenge repository of Dan Hawkley (thinkthoughts).",
+  "version": "3.1.0",
+  "publication_date": "2026-11-29",
+  "upload_type": "publication",
+  "publication_type": "preprint",
   "creators": [
     {
-      "name": "Dağlı, Volkan",
-      "affiliation": "Anadolu University, Eskişehir, Türkiye & ITouch Systems, Adana, Türkiye",
+      "name": "Dagli, Volkan",
+      "affiliation": "Anadolu University, Eskisehir, Turkiye; ITouch Systems, Cukurova University Technopark, Adana, Turkiye",
       "orcid": "0009-0000-1587-8703"
     },
     {
-      "name": "Dağlı, Zerrin",
-      "affiliation": "Mersin University, Mersin, Türkiye & Yusuf Kalkavan Anadolu Lisesi, Mersin, Türkiye",
+      "name": "Dagli, Zerrin",
+      "affiliation": "Mersin University, Mersin, Turkiye; Yusuf Kalkavan Anatolian High School, Ministry of National Education, Mersin, Turkiye",
       "orcid": "0000-0001-9490-6425"
     },
     {
-      "name": "Dağlı, Dağhan",
-      "affiliation": "Toros Science High School, MEV (Toros University), Mersin, Türkiye",
+      "name": "Dagli, Daghan",
+      "affiliation": "Toros Science High School, MEV (Toros University), Mersin, Turkiye",
       "orcid": "0009-0003-2492-8313"
     }
   ],
   "contributors": [
     {
       "name": "Hawkley, Dan",
-      "affiliation": "antiviolence.ai (@thinkthoughts / @Precedent_Vice), Independent Researcher",
+      "affiliation": "thinkthoughts / antiviolence.ai, Independent Researcher",
       "type": "Researcher"
     },
     {
-      "name": "Dağlı, Bekirhan",
-      "affiliation": "ITouch Systems, Adana, Türkiye",
+      "name": "Dagli, Bekirhan",
+      "affiliation": "ITouch Systems, Adana, Turkiye",
       "type": "Other"
     }
   ],
@@ -34,33 +38,25 @@
   "license": "Apache-2.0",
   "keywords": [
     "Lean 4",
+    "Mathlib4",
+    "formal verification",
+    "interactive theorem proving",
+    "specification equivalence",
     "General Divisor Theorem",
-    "Formal Mathematics",
-    "Number Theory",
-    "Residue Conditioning",
-    "Coprimality",
-    "Euler Totient",
-    "Mathlib",
-    "Interactive Theorem Proving",
-    "Machine-Certified Proofs",
-    "WERR Ecosystem"
+    "residue conditioning",
+    "natural density",
+    "Euler totient"
   ],
   "related_identifiers": [
     {
       "identifier": "https://github.com/pCwOrM/general-divisor-theorem",
-      "relation": "isSupplementTo",
+      "relation": "isSupplementedBy",
       "resource_type": "software",
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/pCwOrM/general-divisor-theorem/pull/1",
-      "relation": "isSupplementTo",
-      "resource_type": "software",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/pCwOrM/general-divisor-theorem/pull/2",
-      "relation": "isSupplementTo",
+      "identifier": "https://github.com/thinkthoughts/general-divisor-theorem",
+      "relation": "references",
       "resource_type": "software",
       "scheme": "url"
     },
@@ -69,36 +65,6 @@
       "relation": "isDerivedFrom",
       "resource_type": "publication-preprint",
       "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/pCwOrM/general-divisor-theorem/blob/main/docs/gdt.pdf",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-preprint",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/thinkthoughts/general-divisor-theorem",
-      "relation": "isDerivedFrom",
-      "resource_type": "software",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/thinkthoughts/gap-lean4-port-gdt",
-      "relation": "references",
-      "resource_type": "software",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/thinkthoughts/mathematical-basis",
-      "relation": "references",
-      "resource_type": "software",
-      "scheme": "url"
-    },
-    {
-      "identifier": "10.5281/zenodo.23072120",
-      "relation": "references",
-      "resource_type": "publication-preprint",
-      "scheme": "doi"
     }
   ]
 }

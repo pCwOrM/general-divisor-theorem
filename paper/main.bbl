@@ -1,0 +1,50 @@
+\begin{thebibliography}{1}
+
+\bibitem{apostol1976introduction}
+Tom~M. Apostol.
+\newblock {\em Introduction to Analytic Number Theory}.
+\newblock Springer-Verlag, 1976.
+
+\bibitem{boldo2015coquelicot}
+Sylvie Boldo, Catherine Lelay, and Guillaume Melquiond.
+\newblock Coquelicot: A user-friendly library of real analysis for {Coq}.
+\newblock In {\em Mathematics in Computer Science}, volume~9, pages 41--62,
+  2015.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{eberl2019analytic}
+Manuel Eberl.
+\newblock Nine chapters of analytic number theory in {Isabelle/HOL}.
+\newblock {\em Journal of Automated Reasoning}, 63:1013--1044, 2019.
+
+\bibitem{hardy2008introduction}
+Godfrey~H. Hardy and Edward~M. Wright.
+\newblock {\em An Introduction to the Theory of Numbers}.
+\newblock Oxford University Press, 6th edition, 2008.
+
+\bibitem{hawkley2026gdt}
+Dan Hawkley.
+\newblock The general divisor theorem: Exact density correction under residue
+  conditioning.
+\newblock Unreviewed technical draft (Draft v3.3),
+  \url{https://antiviolence.ai/gdt.pdf}, 2026.
+
+\bibitem{hawkley2026repo}
+Dan Hawkley.
+\newblock \texttt{thinkthoughts/general-divisor-theorem}: {Lean} formalization
+  and verification artifact for the general divisor theorem.
+\newblock GitHub repository,
+  \url{https://github.com/thinkthoughts/general-divisor-theorem}, 2026.
+
+\bibitem{mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\end{thebibliography}

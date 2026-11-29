@@ -1,0 +1,263 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+\definecolor{navy}{HTML}{0F2A4A}
+\definecolor{accent}{HTML}{1D6FD8}
+\definecolor{teal}{HTML}{0D9488}
+\definecolor{muted}{HTML}{475569}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Machine-Checked Formalization and Bidirectional Specification Equivalence of Residue-Conditioned Natural Density in Lean 4},
+  pdfauthor={Volkan Dagli, Zerrin Dagli, Daghan Dagli}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=navy},
+  textfont={color=black}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{Lean 4 Formalization \& Bidirectional Specification Equivalence of Residue-Conditioned Density}}
+\fancyhead[R]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{\vspace{-1.0cm}\textbf{\Large\color{navy} Machine-Checked Formalization and Bidirectional Specification Equivalence of Residue-Conditioned Natural Density in Lean 4}}
+
+\author{
+  \textbf{Volkan Da\u{g}l\i}\textsuperscript{1,2,*} \quad
+  \textbf{Zerrin Da\u{g}l\i}\textsuperscript{3,4} \quad
+  \textbf{Da\u{g}han Da\u{g}l\i}\textsuperscript{5}\\[6pt]
+  \footnotesize\textsuperscript{1}Anadolu University, Eski\c{s}ehir, T\"urkiye \;\textbullet\; \textsuperscript{2}ITouch Systems, \c{C}ukurova University Technopark, Adana, T\"urkiye\\[-1pt]
+  \footnotesize\textsuperscript{3}Mersin University, Mersin, T\"urkiye \;\textbullet\; \textsuperscript{4}Yusuf Kalkavan Anatolian High School, Ministry of National Education, Mersin, T\"urkiye\\[-1pt]
+  \footnotesize\textsuperscript{5}Toros Science High School, MEV (Toros University), Mersin, T\"urkiye\\[4pt]
+  \footnotesize\textsuperscript{1,2}ORCID: \href{https://orcid.org/0009-0000-1587-8703}{0009-0000-1587-8703} \quad
+  \textsuperscript{3,4}ORCID: \href{https://orcid.org/0000-0001-9490-6425}{0000-0001-9490-6425} \quad
+  \textsuperscript{5}ORCID: \href{https://orcid.org/0009-0003-2492-8313}{0009-0003-2492-8313}\\[-1pt]
+  \footnotesize\textsuperscript{*}Corresponding author: Volkan Da\u{g}l\i \;\textbullet\;
+  Repository: \url{https://github.com/pCwOrM/general-divisor-theorem}
+}
+
+\date{\small Preprint v3.1.0 \;\textbar\; November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Formalizing elementary number-theoretic density results in an interactive theorem prover exposes a recurring verification-engineering challenge: two distinct formalizations of the same informal specification---one phrased functionally via arithmetic radicals and integer congruences, the other phrased set-theoretically via finite prime-support operations---can diverge subtly on edge cases (such as non-coprime residue classes whose shared primes lie outside the target modulus) unless their equivalence is itself machine-checked. We present a modular, zero-\texttt{sorry}, zero-custom-axiom \textbf{Lean~4} (\texttt{v4.21.0} / Mathlib4) formalization of residue-conditioned coprimality natural density---formulated as the General Divisor Theorem (GDT) in an unreviewed problem specification by Hawkley---comprising \textbf{7 production modules} ($2{,}311$ lines of code, $60$ top-level kernel-checked theorems). For any positive integers $N, m \in \mathbb{N}^+$ and residue $a \in \mathbb{Z}$, writing $d = \mathrm{rad}(\gcd(m, N))$, $R = \mathrm{rad}(N)/d$, and $T_{\min} = mR$, the development machine-checks: (i) the exact admissible/inadmissible dichotomy ($\gcd(|a|, d) > 1$ yields emptiness; $\gcd(|a|, d) = 1$ yields period $T_{\min}$); (ii) exact per-period count $\varphi(R)$ via an explicit affine permutation on \texttt{ZMod R}; (iii) closed-form arbitrary-bound counting $C(qT_{\min} + s) = q\varphi(R) + C(s)$; (iv) an explicit finite-sample convergence rate $|C(X)/X - \varphi(R)/T_{\min}| \le T_{\min}/X$ for all $X > 0$ and the asymptotic natural-density limit via the real squeeze theorem; (v) the integer correction identity underlying the Euler factor $d/\varphi(d)$; and (vi) a \textbf{bidirectional specification-equivalence bridge} (\texttt{VolkanBridge.lean}) proving parameter, predicate, periodicity, and benchmark agreement between the functional arithmetic specification and the prime-support \texttt{Finset} specification. All 18 headline theorems (8 core + 10 bridge) are automatically audited in CI via \texttt{\#print axioms}, depending strictly on Lean's standard axiom set \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorryAx} and zero \texttt{native\_decide}.
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} Lean~4; Mathlib4; formal verification; specification equivalence; interactive theorem proving; natural density; residue conditioning; Euler totient.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Interactive theorem proving in Lean~4~\cite{moura2021lean4} and its mathematical library Mathlib4~\cite{mathlib2020} has reached a level of maturity where elementary and analytic number theory can be formalized end to end~\cite{eberl2019analytic,boldo2015coquelicot}. Yet when formalizing an informal mathematical specification into a proof assistant, correctness does not end at compiling a proof without \texttt{sorry}: a subtle mismatch between the informal statement and the chosen formal definitions---a \emph{specification gap}---can silently prove a weaker or slightly different theorem.
+
+A concrete instance arises in \emph{residue-conditioned coprimality density}, formulated as the \textbf{General Divisor Theorem (GDT)} in an unreviewed technical draft and independent Lean~4 challenge repository by Dan Hawkley~\cite{hawkley2026gdt,hawkley2026repo}. Given moduli $N, m \in \mathbb{N}^+$ and residue $a \in \mathbb{Z}$, one studies the set of natural numbers
+\begin{equation}
+  S(N, m, a) = \{ n \in \mathbb{N} \mid n \equiv a \pmod{m} \;\wedge\; \gcd(n, N) = 1 \}.
+  \label{eq:targetset}
+\end{equation}
+Classically, the Chinese Remainder Theorem and Euler's totient function~\cite{hardy2008introduction,apostol1976introduction} govern the density of $S(N,m,a)$: letting $d = \mathrm{rad}(\gcd(m,N))$, $R = \mathrm{rad}(N)/d$, and $T_{\min} = mR = \mathrm{lcm}(m, \mathrm{rad}(N))$, the set is empty whenever $\gcd(|a|, d) > 1$, and otherwise periodic with period $T_{\min}$, exact count $\varphi(R)$ per period, natural density $\delta = \varphi(R)/T_{\min} = \frac{d}{\varphi(d)}\cdot\frac{\varphi(N)}{mN}$, and explicit finite-sample deviation $O(T_{\min}/X)$.
+
+\paragraph{Verification-Engineering Perspective.}
+Because the underlying arithmetic is classical, the primary contribution of this paper lies in \emph{formal verification engineering} rather than new number-theoretic discovery:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Layered Modular Proof Architecture (7 Modules, 60 Top-Level Theorems):} We decompose the formalization into an acyclic dependency graph separating radical arithmetic (\nolinkurl{GeneralDivisorTheorem.lean}), affine unit counting over \texttt{ZMod R} (\nolinkurl{DensityBridge.lean}), arbitrary-bound block summation (\nolinkurl{DensityCount.lean}), explicit finite-sample error bounds and real \texttt{Filter.Tendsto} convergence (\nolinkurl{DensityLimit.lean}), totient correction algebra (\nolinkurl{CorrectionBridge.lean}), and a unified top-level dichotomy theorem (\nolinkurl{GDTMain.lean}).
+  \item \textbf{Bidirectional Specification Equivalence (\texttt{VolkanBridge.lean}):} To close the specification gap between two independent ways of encoding the problem---(a) a \emph{functional arithmetic API} using integer residues and radical quotients $\mathrm{rad}(N)/\mathrm{rad}(\gcd(m,N))$, and (b) a \emph{prime-support set specification} using \texttt{Finset.primeFactors} intersections and set differences ($\prod_{q \in P_N \cap P_m} q$ and $\prod_{q \in P_N \setminus P_m} q$)---we machine-check bidirectional parameter, predicate, emptiness, periodicity, and distinguishing-benchmark agreements between the two interfaces.
+  \item \textbf{Explicit Finite-Sample Convergence Rate (\texttt{density\_rate\_error\_bound}):} Beyond asymptotic density limits, we expose the explicit non-asymptotic inequality $|C(X)/X - \varphi(R)/T_{\min}| \le T_{\min}/X$ for all $X > 0$ as a first-class kernel-checked theorem.
+  \item \textbf{Automated Kernel Axiom Gate:} Every headline theorem (8 core GDT theorems + 10 bidirectional bridge theorems = 18 audited declarations) is checked in GitHub Actions CI via \texttt{lake env lean Audit.lean}, enforcing that only \texttt{[propext, Classical.choice, Quot.sound]} appear and forbidding \texttt{sorryAx}, custom \texttt{axiom} declarations, and \texttt{native\_decide}.
+\end{enumerate}
+
+% ============================================================================
+\section{Formal Specification and Modular Proof Architecture}
+\label{sec:arch}
+
+All Lean~4 modules compile under \texttt{leanprover/lean4:v4.21.0} with Mathlib4 pinned at tag \texttt{v4.21.0}. Figure~\ref{fig:dag} displays the exact acyclic dependency graph (DAG) across the 7 production modules and the verification gate \texttt{Audit.lean}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_module_dag.pdf}
+  \caption{Acyclic module dependency graph (DAG) of our Lean~4 formalization across 7 production modules ($2{,}311$ lines of code, $60$ top-level theorems, $0$ \texttt{sorry}) and the 18-theorem \texttt{\#print axioms} verification gate in \texttt{Audit.lean}.}
+  \label{fig:dag}
+\end{figure}
+
+\subsection{Core Definitions (Functional Arithmetic Specification)}
+In \texttt{GeneralDivisorTheorem.lean}, we define the radical and conditioning parameters functionally over $\mathbb{N}$ and $\mathbb{Z}$:
+\begin{align}
+  \mathrm{rad}(n) &:= \text{if } n = 0 \text{ then } 0 \text{ else } \prod_{p \in \mathrm{primeFactors}(n)} p, &
+  d(N,m) &:= \mathrm{rad}(\gcd(m, N)), \\
+  R(N,m) &:= \frac{\mathrm{rad}(N)}{d(N,m)}, &
+  T_{\min}(N,m) &:= m \cdot R(N,m).
+\end{align}
+The target membership predicate \texttt{S\_indicator N m a n} asserts $(n : \mathbb{Z}) \equiv a \pmod{m} \;\wedge\; \gcd(n, N) = 1$, and the prefix counting function over $[0, X)$ is defined in \texttt{DensityBridge.lean} as
+\begin{equation}
+  \texttt{countBelow N m a X} := \left|\{ n \in \texttt{Finset.range X} \mid \texttt{S\_indicator N m a n} \}\right|,
+\end{equation}
+with single-period count $\texttt{countOnePeriod N m a} := \texttt{countBelow N m a (T\_min N m)}$.
+
+\subsection{Proof Layers from Radical Factorization to Unified Dichotomy}
+Table~\ref{tab:inventory} maps every headline theorem to its exact module, line number, and mathematical role.
+
+\begin{table}[t]
+\centering
+\caption{Complete module and headline theorem inventory across the 7 Lean~4 production files ($2{,}311$ LOC, $60$ top-level theorems, $0$ \texttt{sorry}, $0$ custom axioms). All 18 starred theorems are audited automatically via \texttt{\#print axioms} in \texttt{Audit.lean}.}
+\label{tab:inventory}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c l l@{}}
+\toprule
+\textbf{Module} & \textbf{LOC} & \textbf{Thms} & \textbf{Key Formalized Theorems (Line)} & \textbf{Mathematical / Verification Role} \\
+\midrule
+\texttt{GeneralDivisorTheorem} & 861 & 18 & \texttt{rad\_eq\_d\_mul\_R} (L65), \texttt{inadmissible\_empty\_criterion} (L167), & Radical split, emptiness, period $T_{\min} = \mathrm{lcm}(m, \mathrm{rad}\,N)$, \\
+ & & & \texttt{T\_min\_is\_period} (L220), \texttt{coprime\_m\_R}$^\star$ (L401), \texttt{exponent\_blindness} (L480) & coprimality $\gcd(m,R)=1$, specializations, $C$-factors \\
+\texttt{DensityBridge} & 343 & 13 & \texttt{affine\_coprime\_count} (L103), \texttt{progression\_totient} (L268), & Affine bijection $t \mapsto (a_0 + t m) \bmod R$ on \texttt{ZMod R}; \\
+ & & & \texttt{gdt\_count\_per\_period}$^\star$ (L336) & exact per-period count \texttt{countOnePeriod} $= \varphi(R)$ \\
+\texttt{DensityCount} & 271 & 7 & \texttt{countBlock\_eq\_countOnePeriod} (L60), & Translation invariance of $T_{\min}$-blocks; exact arbitrary-bound \\
+ & & & \texttt{countBelow\_mul\_T\_min\_add} (L185) & formula $C(q T_{\min} + s) = q\varphi(R) + C(s)$ \\
+\texttt{DensityLimit} & 340 & 7 & \texttt{countBelow\_div\_mod}$^\star$ (L28), \texttt{density\_error\_bound}$^\star$ (L72), & Euclidean division count, cleared error $\le T_{\min}^2$, explicit rate \\
+ & & & \texttt{density\_rate\_error\_bound}$^\star$ (L158), \texttt{density\_limit}$^\star$ (L200) & $|C(X)/X - \varphi(R)/T_{\min}| \le T_{\min}/X$, real squeeze limit \\
+\texttt{CorrectionBridge} & 71 & 2 & \texttt{totient\_rad\_eq\_d\_mul\_R} (L7), & Multiplicativity $\varphi(\mathrm{rad}\,N) = \varphi(d)\varphi(R)$ and integer \\
+ & & & \texttt{gdt\_correction\_identity}$^\star$ (L17) & identity $\varphi(R)\,N\,\varphi(d) = d\,R\,\varphi(N)$ \\
+\texttt{GDTMain} & 109 & 3 & \texttt{admissible\_or\_inadmissible} (L25), & Unified top-level dichotomy packaging emptiness vs.\ all \\
+ & & & \texttt{general\_divisor\_theorem}$^\star$ (L53) & five admissible structural, counting, and density conclusions \\
+\texttt{VolkanBridge} & 318 & 10 & \texttt{d\_param\_agrees}$^\star$ (L96), \texttt{R\_param\_agrees}$^\star$ (L111), & Bidirectional equivalence between functional API and \\
+ & & & \texttt{T\_min\_agrees}$^\star$ (L148), \texttt{bridge\_periodic}$^\star$ (L201), & prime-support \texttt{Finset} spec + kernel-checked benchmarks \\
+ & & & \texttt{benchmark\_N18\_m2\_agreement}$^\star$ (L228), \texttt{benchmark\_N5\_m6\_agreement}$^\star$ (L269) & $(N,m,a) \in \{(18,2,1), (5,6,2)\}$ and $C(6), C(10), C(30)$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Affine Unit Counting over \texttt{ZMod R} (\texttt{DensityBridge.lean}).}
+Because $\gcd(m, R) = 1$ (\texttt{coprime\_m\_R}), multiplying by $m$ induces an invertible affine map $t \mapsto a_0 + t \cdot m$ on the finite ring \texttt{ZMod R}. Rather than invoking an external Chinese Remainder bijection for non-coprime moduli directly, \texttt{DensityBridge.lean} builds an explicit equivalence \texttt{affinePermutation} on \texttt{ZMod R}, shows it preserves membership in the unit group \texttt{(ZMod R)}$^\times$, and transfers cardinality via \texttt{ZMod.card\_units\_eq\_totient} to obtain \texttt{gdt\_count\_per\_period}: $\texttt{countOnePeriod N m a} = \varphi(R)$.
+
+\paragraph{Finite-Sample Error Bounds and Natural Density (\texttt{DensityCount.lean}, \texttt{DensityLimit.lean}).}
+Writing $X = q T_{\min} + r$ with $q = \lfloor X / T_{\min} \rfloor$ and $r = X \bmod T_{\min} < T_{\min}$, \texttt{countBelow\_div\_mod} establishes
+\begin{equation}
+  C(X) = q\,\varphi(R) + C(r), \qquad 0 \le C(r) \le r < T_{\min}.
+\end{equation}
+Multiplying by $T_{\min}$ and subtracting $\varphi(R) X = \varphi(R)(q T_{\min} + r)$ cancels the $q T_{\min} \varphi(R)$ term identically, yielding \texttt{density\_error\_bound}:
+\begin{equation}
+  \left| T_{\min} C(X) - \varphi(R) X \right| = \left| T_{\min} C(r) - \varphi(R) r \right| \le T_{\min}^2.
+\end{equation}
+Dividing by $T_{\min} X > 0$ yields our explicit finite-sample convergence rate theorem \texttt{density\_rate\_error\_bound}:
+
+\begin{theorem}[Explicit Finite-Sample Convergence Rate --- \texttt{density\_rate\_error\_bound}]
+\label{thm:rate}
+For all $N, m, X \in \mathbb{N}$ with $0 < N$, $0 < m$, $0 < X$, and $a \in \mathbb{Z}$ satisfying $\gcd(|a|, d(N,m)) = 1$,
+\begin{equation}
+  \left| \frac{\texttt{countBelow N m a X}}{X} - \frac{\varphi(R(N,m))}{T_{\min}(N,m)} \right| \le \frac{T_{\min}(N,m)}{X}.
+\end{equation}
+\end{theorem}
+
+Applying Mathlib's \texttt{squeeze\_zero'} with $T_{\min}/X \to 0$ immediately delivers the asymptotic natural density limit \texttt{density\_limit} ($\texttt{Filter.Tendsto}$ to $\varphi(R)/T_{\min}$). Finally, \texttt{CorrectionBridge.lean} proves the denominator-free integer identity $\varphi(R)\,N\,\varphi(d) = d\,R\,\varphi(N)$ from \texttt{exponent\_blindness} ($\varphi(\mathrm{rad}\,N)/\mathrm{rad}\,N = \varphi(N)/N$) and coprime totient multiplicativity $\varphi(dR) = \varphi(d)\varphi(R)$. All branches assemble into the single unified dichotomy theorem \texttt{general\_divisor\_theorem} in \texttt{GDTMain.lean}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig2_finite_convergence.pdf}
+  \caption{Exact empirical density $C(X)/X$ and absolute deviation $|C(X)/X - \delta|$ on the two distinguishing benchmark instances verified inside the Lean~4 kernel (\texttt{VolkanBridge.lean}): \textbf{(a)} $(N,m,a) = (18,2,1)$ with minimal period $T_{\min} = 6 < 18$ and $\delta = 1/3$, showing exact zero error at every period multiple $X = 6q$; \textbf{(b)} $(N,m,a) = (5,6,2)$ with $d = 1$ (admissible despite $\gcd(a,m)=2$), $T_{\min} = 30$, $\delta = 2/15$, lying strictly inside the machine-certified bound $T_{\min}/X$ (\texttt{density\_rate\_error\_bound}).}
+  \label{fig:conv}
+\end{figure}
+
+% ============================================================================
+\section{Bidirectional Specification Equivalence (\texttt{VolkanBridge.lean})}
+\label{sec:bridge}
+
+A central lesson in mechanized mathematics is that two reasonable formalizations of the same informal theorem can adopt structurally different representations:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Functional Arithmetic Specification (\texttt{GeneralDivisorTheorem.lean}):} Encodes $a \in \mathbb{Z}$ with signed congruence $(n:\mathbb{Z}) \equiv a \pmod{m}$, defines $d(N,m) = \mathrm{rad}(\gcd(m,N))$ via GCD radicals, and defines $R(N,m) = \mathrm{rad}(N)/d(N,m)$ via natural-number division.
+  \item \textbf{Prime-Support Set Specification (\texttt{DanRepresentation} in \texttt{VolkanBridge.lean}):} Bundles positive parameters into a dependent structure \texttt{DanParams} $(N, m, a, h_N, h_m)$ with $a \in \mathbb{N}$, defines $d(P) = \prod_{q \in P_N \cap P_m} q$ and $R(P) = \prod_{q \in P_N \setminus P_m} q$ directly over finite prime-factor sets (\texttt{Finset.inter}, \texttt{Finset.sdiff}), and states residue membership via \texttt{n \% m = a \% m}.
+\end{itemize}
+
+To certify that results proved in the functional specification apply verbatim to the prime-support set specification without hidden side conditions, \texttt{VolkanBridge.lean} proves ten bridging theorems (all audited in \texttt{Audit.lean}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Parameter Bijections:} \texttt{d\_param\_agrees} ($d_{\mathrm{func}} = d_{\mathrm{set}}$, via \texttt{Nat.primeFactors\_gcd}), \texttt{R\_param\_agrees} ($R_{\mathrm{func}} = R_{\mathrm{set}}$, via \texttt{Finset.prod\_inter\_mul\_prod\_diff} and left-cancellation of the nonzero shared-prime product), \texttt{T\_min\_agrees}, and \texttt{C\_factor\_agrees}.
+  \item \textbf{Predicate \& Behavioral Transport:} \texttt{S\_indicator\_agrees} establishes \texttt{S\_indicator P.N P.m (P.a : Int) n $\leftrightarrow$ DanRepresentation.Good P n}; \texttt{bridge\_inadmissible\_empty} and \texttt{bridge\_periodic} transport emptiness and exact $T_{\min}$-periodicity across representations.
+  \item \textbf{Kernel-Checked Distinguishing Benchmarks:} Both interfaces are proven to agree on two critical edge-case benchmarks from~\cite{hawkley2026gdt}: (i) $(N,m,a) = (18,2,1)$, where $T_{\min} = 6 < N = 18$ and $C(2) = 2$ (\texttt{benchmark\_N18\_m2\_agreement}); and (ii) $(N,m,a) = (5,6,2)$, where $\gcd(a,m) = 2 > 1$ yet $d = 1$, proving admissibility depends strictly on $\gcd(|a|, d)$ rather than $\gcd(|a|, m)$ (\texttt{benchmark\_N5\_m6\_agreement}, illustrated in Figure~\ref{fig:conv}).
+\end{enumerate}
+
+% ============================================================================
+\section{Comparison with the Independent Challenge Artifact}
+\label{sec:compare}
+
+Dan Hawkley maintains an independent Lean~4 repository~\cite{hawkley2026repo} implementing a seven-theorem \texttt{Challenge}/\texttt{Solution} pair for GDT. Table~\ref{tab:compare} compares both artifacts factually based on their public repositories.
+
+\begin{table}[t]
+\centering
+\caption{Factual engineering comparison between the independent challenge/solution repository~\cite{hawkley2026repo} and the present formalization (\texttt{pCwOrM/general-divisor-theorem}, v3.1.0).}
+\label{tab:compare}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Engineering Dimension} & \textbf{\texttt{thinkthoughts/general-divisor-theorem}~\cite{hawkley2026repo}} & \textbf{This Work (\texttt{pCwOrM/general-divisor-theorem})} \\
+\midrule
+Lean 4 Toolchain & \texttt{v4.34.0-rc2} & \texttt{v4.21.0} (Mathlib4 \texttt{v4.21.0}) \\
+Structure & 7-theorem \texttt{Challenge}/\texttt{Solution} (1{,}038 LOC) & 7 modular libraries + \texttt{Audit.lean} (2{,}311 LOC, 60 thms) \\
+Per-Period \& Dichotomy & Machine-checked (0 \texttt{sorry}) & Machine-checked (0 \texttt{sorry}, unified \texttt{GDTMain}) \\
+Arbitrary-Bound Counting & Period-window \texttt{Finset} counting & Explicit $C(q T_{\min} + s) = q\varphi(R) + C(s)$ (\texttt{DensityCount}) \\
+Finite-Sample Rate & Not exposed as standalone theorem & \texttt{density\_error\_bound} ($\le T_{\min}^2$) \& \texttt{density\_rate\_error\_bound} ($\le T_{\min}/X$) \\
+Asymptotic Limit & Density ratio & Real \texttt{Filter.Tendsto} squeeze limit (\texttt{DensityLimit}) \\
+Cross-Spec Bridge & Single representation & Bidirectional bridge (\texttt{VolkanBridge.lean}, 10 thms) \\
+CI Axiom Gate & \texttt{verify.sh} + GitHub Actions & Automated 18-theorem \texttt{\#print axioms} gate in CI \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Kernel Axiom Audit and Reproducibility}
+\label{sec:audit}
+
+To ensure that no proof relies on hidden axioms, unverified reflection (\texttt{native\_decide}), or incomplete goals (\texttt{sorryAx}), \texttt{Audit.lean} imports both \texttt{GDTMain} and \texttt{VolkanBridge} and executes \texttt{\#print axioms} on 18 headline theorems (8 core GDT + 10 bidirectional bridge theorems). Every single declaration reports exclusively subsets of Lean's three standard mathematical foundations:
+\begin{center}
+\texttt{[propext, Classical.choice, Quot.sound]}
+\end{center}
+(with purely constructive arithmetic theorems such as \texttt{coprime\_m\_R}, \texttt{d\_param\_agrees}, and \texttt{R\_param\_agrees} depending only on \texttt{[propext, Quot.sound]} or zero axioms). Running
+\begin{center}
+\texttt{lake build \&\& lake env lean Audit.lean}
+\end{center}
+reproduces the entire build and 18-theorem axiom audit on any machine, and executes automatically on every commit via \texttt{.github/workflows/ci.yml}.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a modular, zero-\texttt{sorry}, zero-custom-axiom Lean~4 formalization of residue-conditioned coprimality natural density (the General Divisor Theorem) spanning 7 libraries ($2{,}311$ LOC, $60$ top-level theorems). Beyond formalizing the exact admissible/inadmissible dichotomy, minimal period, affine \texttt{ZMod R} unit counting, closed-form arbitrary-bound counts, explicit $O(T_{\min}/X)$ finite-sample error rate, and real asymptotic density limit, our development demonstrates how a dedicated bidirectional specification bridge (\texttt{VolkanBridge.lean}) eliminates specification gaps between functional arithmetic and prime-support \texttt{Finset} encodings, backed by an automated 18-theorem kernel axiom audit in CI.
+
+\section*{Acknowledgments and Artifact Availability}
+The authors thank \textbf{Dan Hawkley} (\texttt{thinkthoughts}) for formulating the original GDT problem specification~\cite{hawkley2026gdt} and engaging in open technical exchange, and \textbf{Bekirhan Da\u{g}l\i} and \textbf{ITouch Systems} (\c{C}ukurova University Technopark, Adana, T\"urkiye) for institutional support. All Lean~4 sources, CI scripts, and verification logs are released under the \textbf{Apache License 2.0} at \url{https://github.com/pCwOrM/general-divisor-theorem} and permanently archived on CERN Zenodo (Concept DOI: \href{https://doi.org/10.5281/zenodo.23316068}{10.5281/zenodo.23316068}).
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

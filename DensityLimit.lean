@@ -153,6 +153,48 @@ theorem density_error_bound
   constructor <;> nlinarith
 
 
+/-- Explicit finite-sample convergence rate: for every positive cutoff X,
+    the empirical density deviates from φ(R) / T_min by at most T_min / X. -/
+theorem density_rate_error_bound
+    (N m : Nat) (a : Int) (X : Nat)
+    (hN : 0 < N) (hm : 0 < m) (hX : 0 < X)
+    (h_adm : Nat.gcd a.natAbs (d_param N m) = 1) :
+    abs (
+      (countBelow N m a X : ℝ) / X -
+      (Nat.totient (R_param N m) : ℝ) / T_min N m
+    ) ≤ (T_min N m : ℝ) / X := by
+  let T := T_min N m
+  let phi := Nat.totient (R_param N m)
+  have hT : 0 < T := by
+    unfold T T_min
+    exact Nat.mul_pos hm (R_param_pos N m hN hm)
+  have hTreal : (0 : ℝ) < (T : ℝ) := by exact_mod_cast hT
+  have hXreal : (0 : ℝ) < (X : ℝ) := by exact_mod_cast hX
+  have hden : (0 : ℝ) < (T : ℝ) * (X : ℝ) := mul_pos hTreal hXreal
+  have herr := density_error_bound N m a X hN hm h_adm
+  have hfrac :
+      (countBelow N m a X : ℝ) / X - (phi : ℝ) / T =
+      ((T : ℝ) * (countBelow N m a X : ℝ) - (phi : ℝ) * X) /
+        ((T : ℝ) * X) := by
+    field_simp [ne_of_gt hTreal, ne_of_gt hXreal]
+    <;> ring
+  have heq :
+      abs ((countBelow N m a X : ℝ) / X - (phi : ℝ) / T) =
+      abs ((T : ℝ) * (countBelow N m a X : ℝ) - (phi : ℝ) * X) /
+        ((T : ℝ) * X) := by
+    rw [hfrac, abs_div, abs_of_pos hden]
+  change abs ((countBelow N m a X : ℝ) / X - (phi : ℝ) / T) ≤ (T : ℝ) / X
+  rw [heq]
+  calc
+    abs ((T : ℝ) * (countBelow N m a X : ℝ) - (phi : ℝ) * X) / ((T : ℝ) * X)
+        ≤ (T : ℝ) ^ 2 / ((T : ℝ) * X) := by
+          exact div_le_div_of_nonneg_right
+            (by simpa [T, phi] using herr)
+            (le_of_lt hden)
+    _ = (T : ℝ) / X := by
+          field_simp [ne_of_gt hTreal, ne_of_gt hXreal]
+          ring
+
 
 /-- Natural density of the admissible set. -/
 theorem density_limit

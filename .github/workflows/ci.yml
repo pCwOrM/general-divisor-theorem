@@ -1,4 +1,4 @@
-name: Lean 4 CI
+name: Lean 4 CI & Kernel Axiom Audit
 
 on:
   push:
@@ -16,9 +16,23 @@ jobs:
         with:
           auto-config: true
           build-args: ""
-      - name: Verify zero sorry in Lean sources
+      - name: Verify zero sorry and zero custom axioms in Lean sources
         run: |
           if grep -rnE "\bsorry\b" --include="*.lean" --exclude-dir=".lake" --exclude-dir="claude-review" .; then
             echo "Found sorry in Lean proof!"
             exit 1
           fi
+          if grep -rnE "^\s*axiom\b" --include="*.lean" --exclude-dir=".lake" --exclude-dir="claude-review" .; then
+            echo "Found custom axiom declaration in Lean proof!"
+            exit 1
+          fi
+      - name: Run kernel axiom audit (Audit.lean) across all 18 headline theorems
+        run: |
+          lake env lean Audit.lean | tee audit_output.txt
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" audit_output.txt; then
+            echo "Forbidden axiom detected in Audit.lean!"
+            exit 1
+          fi
+          COUNT=$(grep -c "depends on axioms:" audit_output.txt)
+          echo "Audited theorem count: $COUNT"
+          test "$COUNT" -eq 18
