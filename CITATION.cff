@@ -29,6 +29,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24663045"
     description: "CERN Zenodo v3.1.0 Version-Pinned DOI"
+  - type: other
+    value: "arXiv:submit/8445788"
+    description: "arXiv cs.LO submission (on hold)"
   - type: doi
     value: "10.5281/zenodo.23425590"
     description: "CERN Zenodo v3.0.0 Archived Version DOI"
