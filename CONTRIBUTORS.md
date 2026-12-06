@@ -31,10 +31,10 @@ We gratefully acknowledge the mathematicians, formal verification architects, an
   * Repository hardening: removal of `native_decide`, elimination of build cache artifacts, achieving a total of **81 kernel-verified theorems and lemmas** with 0 custom axioms and 0 `sorry`.
 
 * **Dr. Zerrin Dağlı** — *Co-Author & Formal Verification Researcher*
-  Mersin University & Yusuf Kalkavan Anadolu Lisesi • ORCID: [`0000-0001-9490-6425`](https://orcid.org/0000-0001-9490-6425)
+  Mersin University • ORCID: [`0000-0001-9490-6425`](https://orcid.org/0000-0001-9490-6425)
 
 * **Dağhan Dağlı** — *Co-Author & Computational Verification Researcher*
-  Toros Science High School, MEV (Toros University) • ORCID: [`0009-0003-2492-8313`](https://orcid.org/0009-0003-2492-8313)
+  Toros University • ORCID: [`0009-0003-2492-8313`](https://orcid.org/0009-0003-2492-8313)
 
 ---
 
